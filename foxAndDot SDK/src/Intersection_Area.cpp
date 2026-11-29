@@ -11,8 +11,6 @@ Intersection_Area::Intersection_Area()
 
 	this->setOutlineThickness(5);
 
-	set_resource_and_type(-1, Resource_Types::Undefined);
-
 	set_intersection(true);
 }
 

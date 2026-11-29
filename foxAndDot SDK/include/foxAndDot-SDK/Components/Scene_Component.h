@@ -24,7 +24,6 @@ class Scene_Component
 
 //--------------------------------------------------------------------------------------------------------------------------------------
 	int resource = -1;
-	Resource_Types type_of_resource = Resource_Types::Undefined;      
 	Signal<Scene_Component*> ready_for_update_resource;
 //--------------------------------------------------------------------------------------------------------------------------------------
 	std::string component_name;  // Name of component
@@ -35,6 +34,8 @@ class Scene_Component
 //--------------------------------------------------------------------------------------------------------------------------------------
 
 protected:
+		Resource_Types type_of_resource = Resource_Types::Undefined;
+		
 		virtual void update_resource(const Type_Res& resource) = 0;  // How component updates it's resource?
 		virtual void update();										 // How component updates it's logic?
 

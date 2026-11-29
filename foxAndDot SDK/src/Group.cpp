@@ -23,8 +23,6 @@ Group::Group()
 {
     set_visble(false);
     set_intersection(false);
-
-    set_resource_and_type(-1, Resource_Types::Undefined);
 }
 
 void Group::update()

@@ -57,18 +57,17 @@ void Core::run(const unsigned int& window_width, const unsigned int& window_heig
 	this->game_window.setFramerateLimit(framerate_limit);
 	while (this->game_window.isOpen())
 	{
-
 		//scene
-		if(changing_scene)
+		if (changing_scene)
 		{
 			Changed_Scene_Package package;
-			
+
 			package.old_scene = actual_scene;
 			package.new_scene = scene_buffer;
 
 			actual_scene = scene_buffer;
 			scene_buffer = nullptr;
-			changing_scene = false;	
+			changing_scene = false;
 
 			this->scene_had_changed.push_args(package);
 			this->emit(&scene_had_changed);
@@ -76,7 +75,7 @@ void Core::run(const unsigned int& window_width, const unsigned int& window_heig
 
 		if (actual_scene == nullptr) 
 		{
-			printf("CORE ERROR: No loaded scene\n");
+			printf("CORE WARNING: No loaded scene\n");
 			this->game_window.close();
 			return;
 		}
@@ -149,6 +148,25 @@ void Core::handle_slots()
 	{
 		(*(this->emited_queue).front())();
 		emited_queue.pop();
+
+		if (emited_queue.empty())
+		{
+			//scene
+			if (changing_scene)
+			{
+				Changed_Scene_Package package;
+
+				package.old_scene = actual_scene;
+				package.new_scene = scene_buffer;
+
+				actual_scene = scene_buffer;
+				scene_buffer = nullptr;
+				changing_scene = false;
+
+				this->scene_had_changed.push_args(package);
+				this->emit(&scene_had_changed);
+			}
+		}
 	}
 }
 void Core::process_intersections_and_collisions()
